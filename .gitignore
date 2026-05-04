@@ -1,0 +1,18 @@
+# Arquivos do Sistema e Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Pastas de Build (Caso venham a existir)
+dist/
+build/
+node_modules/
+
+# Arquivos Compactados
+*.zip
+*.tar.gz
+*.rar

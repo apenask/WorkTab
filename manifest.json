@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "WorkTab",
+  "version": "7.0.0",
+  "description": "Organize suas abas por projeto com categorias personalizadas e painel lateral compacto.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "sidePanel"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "action": {
+    "default_title": "Abrir WorkTab"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkTab</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">W</div>
+        <div class="brand-copy">
+          <h1>WorkTab</h1>
+          <p>Gestor de abas por projeto</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="creditsBtn" class="text-link">Créditos</button>
+        <span id="projectCount" class="counter">0 projetos</span>
+      </div>
+    </header>
+
+    <section id="notice" class="notice hidden">
+      <div class="notice-dot"></div>
+      <div>
+        <strong id="noticeTitle">Aviso</strong>
+        <p id="noticeText"></p>
+      </div>
+      <button id="noticeClose" class="icon-close" aria-label="Fechar">×</button>
+    </section>
+
+    <section class="panel compose-panel">
+      <div class="section-head compact-head">
+        <div>
+          <h3>Novo projeto</h3>
+          <p>Salve a janela atual em um workspace.</p>
+        </div>
+      </div>
+
+      <div class="compose-grid">
+        <label class="field name-field">
+          <span>Nome</span>
+          <input id="projectName" type="text" placeholder="Ex.: Estudos concurso, Pesquisa TCC, Trabalho cliente XPTO" />
+        </label>
+
+        <label class="field category-field">
+          <span>Categoria</span>
+          <select id="projectCategory"></select>
+        </label>
+      </div>
+
+      <div class="button-row">
+        <button id="saveCurrentTabsBtn" class="btn btn-primary">Salvar abas</button>
+        <button id="autoNameBtn" class="btn">Nome automático</button>
+        <button id="closeCurrentTabsBtn" class="btn">Salvar e fechar</button>
+      </div>
+    </section>
+
+    <section class="panel controls-panel">
+      <div class="search-grid">
+        <input id="searchInput" type="text" placeholder="Buscar projeto, aba ou domínio..." />
+        <select id="sortSelect">
+          <option value="recent">Mais recentes</option>
+          <option value="name">Nome</option>
+          <option value="favorites">Favoritos</option>
+        </select>
+      </div>
+
+      <div class="filters-head">
+        <nav id="categoryFilters" class="segmented-filters"></nav>
+        <button id="manageCategoriesBtn" class="text-link small-link">Gerenciar categorias</button>
+      </div>
+    </section>
+
+    <main class="content-area">
+      <div class="content-header">
+        <div>
+          <h3>Projetos</h3>
+          <p id="contentSubtitle">Seus workspaces salvos.</p>
+        </div>
+
+        <div class="secondary-actions">
+          <button id="exportBtn" class="btn btn-mini">Exportar</button>
+          <button id="importBtn" class="btn btn-mini">Importar</button>
+          <input id="importFile" type="file" accept=".json" hidden />
+          <button id="clearAllBtn" class="btn btn-mini btn-danger">Limpar</button>
+        </div>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        <h4>Nenhum projeto salvo ainda</h4>
+        <p>Abra algumas abas, escolha uma categoria e salve seu primeiro workspace.</p>
+      </div>
+
+      <div id="projectsList" class="projects-list"></div>
+    </main>
+  </div>
+
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-badge" id="modalBadge">•</div>
+        <div>
+          <h3 id="modalTitle">Confirmar ação</h3>
+          <p id="modalText">Tem certeza?</p>
+        </div>
+      </div>
+
+      <label id="modalInputWrap" class="field hidden">
+        <span id="modalInputLabel">Texto</span>
+        <input id="modalInput" type="text" />
+      </label>
+
+      <div id="categoriesContent" class="categories-editor hidden">
+        <div class="category-add-row">
+          <input id="newCategoryInput" type="text" placeholder="Nova categoria, ex.: Marketing" />
+          <button id="addCategoryBtn" class="btn btn-primary">Adicionar</button>
+        </div>
+        <div class="categories-tip">Ao remover uma categoria, os projetos dela serão movidos para uma categoria existente.</div>
+        <div id="categoriesList" class="categories-list"></div>
+      </div>
+
+      <div id="creditsContent" class="credits hidden">
+        <div class="credits-card">
+          <div class="credits-avatar">R</div>
+          <div>
+            <strong id="creatorName">Seu nome</strong>
+            <p id="creatorRole">Criador da WorkTab</p>
+          </div>
+        </div>
+
+        <div class="credits-grid">
+          <button id="githubBtn" class="btn">GitHub</button>
+          <button id="contactBtn" class="btn">Contato</button>
+        </div>
+
+        <div class="pix-panel">
+          <div class="qr-box real-qr">
+            <img src="assets/pix-qrcode.png" alt="QR Code Pix" />
+          </div>
+          <div class="pix-copy">
+            <strong>Apoiar via Pix</strong>
+            <p id="pixKeyText">sua-chave-pix-aqui</p>
+            <button id="copyPixBtn" class="btn btn-small">Copiar chave Pix</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn">Cancelar</button>
+        <button id="modalConfirm" class="btn btn-primary">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
